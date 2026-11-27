@@ -1,0 +1,14 @@
+# Valexis
+
+> Valexis (https://valexis.in) is a modern Component Content Management System (CCMS) and single-source structured technical documentation authoring platform.
+
+## Overview
+Valexis enables technical writers and engineering teams to author structured documentation using a WYSIWYG editor backed by a Git-friendly JSON Abstract Syntax Tree (AST), with built-in content reuse, conditional profiling, and multi-channel publishing.
+
+## Core Capabilities
+- **Single-Source Content Reuse:** Multi-variant variable sets, transcluded full-AST snippets, and topic/block/inline conditional profiling.
+- **UUID-Anchored Cross-References:** Move- and rename-safe internal cross-references with live dependency tracking.
+- **Multi-Channel Publishing:** Compiles publication maps into static HTML5 / Astro Starlight documentation portals with offline search, CSS-paginated PDFs, clean Markdown, OpenAPI 3.1 API references, and AI-ready RAG JSONL chunks.
+
+## Status
+Currently in active development. Early access registration is open at https://valexis.in.

@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <!-- Primary Google Search & SEO Meta Tags -->
+  <title>Valexis — Next-Gen Technical Documentation &amp; Component Authoring (CCMS)</title>
+  <meta name="description" content="Valexis (valexis.in) is a modern Component Content Management System (CCMS) and structured technical documentation authoring platform featuring single-source reusable variables, snippets, conditional profiling, and multi-channel publishing to HTML5, Starlight, PDF, OpenAPI, and AI-ready RAG JSONL." />
+  <meta name="keywords" content="Valexis, Valexis CCMS, technical documentation software, component content management system, structured authoring, single-source publishing, reusable snippets, conditional text, technical writing tool, Astro Starlight docs, OpenAPI documentation, AI RAG documentation, llms.txt generator" />
+  <meta name="author" content="Valexis" />
+  <meta name="application-name" content="Valexis" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://valexis.in/" />
+
+  <!-- AI Crawler & LLM Ingestion Discovery -->
+  <meta name="ai-content-declaration" content="human-authored, product-overview" />
+  <link rel="alternate" type="text/plain" title="LLM Context Summary (llms.txt)" href="https://valexis.in/llms.txt" />
+
+  <!-- Open Graph / Facebook / LinkedIn -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Valexis" />
+  <meta property="og:url" content="https://valexis.in/" />
+  <meta property="og:title" content="Valexis — Next-Gen Technical Documentation &amp; Component Authoring" />
+  <meta property="og:description" content="Single-source structured authoring, reusable variables, conditional profiling, and instant multi-channel publishing (HTML5, PDF, OpenAPI &amp; AI RAG) for modern documentation teams." />
+  <meta property="og:image" content="https://valexis.in/logo.png" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://valexis.in/" />
+  <meta name="twitter:title" content="Valexis — Next-Gen Technical Documentation &amp; Component Authoring" />
+  <meta name="twitter:description" content="Single-source structured authoring, reusable variables, and instant multi-channel publishing for modern technical documentation teams." />
+  <meta name="twitter:image" content="https://valexis.in/logo.png" />
+
+  <!-- Theme & Icons -->
+  <meta name="theme-color" content="#0F172A" />
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="apple-touch-icon" href="./logo.png" />
+
+  <!-- Registration-Form -->
+
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+  <!-- Structured Data (JSON-LD) for Google Knowledge Graph & AI Citation Engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://valexis.in/#organization",
+        "name": "Valexis",
+        "url": "https://valexis.in",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://valexis.in/logo.png"
+        },
+        "description": "Valexis builds modern Component Content Management (CCMS) and single-source structured technical documentation authoring software.",
+        "knowsAbout": [
+          "Technical Documentation",
+          "Component Content Management System (CCMS)",
+          "Single-Source Publishing",
+          "Structured Authoring",
+          "Docs-as-Code",
+          "OpenAPI Specification",
+          "Retrieval-Augmented Generation (RAG) Documentation"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://valexis.in/#website",
+        "url": "https://valexis.in",
+        "name": "Valexis",
+        "publisher": {
+          "@id": "https://valexis.in/#organization"
+        },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://valexis.in/#software",
+        "name": "Valexis",
+        "applicationCategory": "BusinessApplication",
+        "applicationSubCategory": "Technical Documentation & Component Content Management System (CCMS)",
+        "operatingSystem": "Windows, macOS, Linux, Web",
+        "url": "https://valexis.in",
+        "publisher": {
+          "@id": "https://valexis.in/#organization"
+        },
+        "description": "Valexis is a structured WYSIWYG technical documentation authoring platform and CCMS that enables documentation teams to author single-source topics with reusable variables, transcluded snippets, conditional profiling, and ID-anchored cross-references, compiling cleanly to HTML5/Starlight portals, CSS-paginated PDFs, Markdown, OpenAPI catalogs, and AI-ingestion-ready RAG JSONL and llms.txt.",
+        "featureList": [
+          "Structured WYSIWYG Topic & Snippet Authoring backed by JSON AST",
+          "Multi-Variant Variable Matrix & Inline Variable Pills",
+          "Full-AST Reusable Snippet Transclusion with Structural Validation",
+          "Topic, Block, and Inline Conditional Profiling",
+          "UUID-Anchored Cross-References & Interactive Dependency Graph",
+          "Multi-Channel Publishing: HTML5 / Astro Starlight, Print PDF, Markdown, OpenAPI, and AI RAG JSONL / llms.txt"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "availability": "https://schema.org/PreOrder",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "Early access waitlist open at valexis.in"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://valexis.in/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Valexis?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Valexis (valexis.in) is a modern Component Content Management System (CCMS) and structured authoring platform built for technical writers and documentation teams to create, reuse, and publish product documentation across multiple formats from a single source of truth."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Valexis differ from traditional Markdown or legacy XML CCMS tools?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Valexis combines an intuitive structured WYSIWYG editor backed by a deterministic, Git-friendly JSON Abstract Syntax Tree (AST) with enterprise reuse features—reusable snippets, multi-variant variables, conditional profiling, and move-safe UUID cross-references—without the complexity of legacy DITA/XML toolchains."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What publishing formats does Valexis support?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Valexis compiles single-source publication maps into static HTML5 and Astro Starlight documentation portals with offline search, CSS-paginated print PDFs, clean Markdown, OpenAPI/Swagger API references, and semantic AI RAG JSONL chunks with llms.txt."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg-base: #090e1a;
+      --bg-surface: #0f172a;
+      --bg-card: rgba(15, 23, 42, 0.72);
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-glow: rgba(20, 184, 166, 0.45);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-teal: #14b8a6;
+      --accent-blue: #3b82f6;
+      --accent-cyan: #22d3ee;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(59, 130, 246, 0.14), transparent 38%),
+        radial-gradient(circle at 82% 28%, rgba(20, 184, 166, 0.13), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(59, 130, 246, 0.08), transparent 45%),
+        var(--bg-base);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Cyber-Scientific Background Grid */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at center, black 45%, transparent 90%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 45%, transparent 90%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header (No Sign In button — clean static layout) */
+    header {
+      padding: 1.35rem 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+      backdrop-filter: blur(10px);
+      background: rgba(9, 14, 26, 0.65);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-logo-img {
+      height: 36px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .brand-wordmark {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: baseline;
+    }
+
+    .brand-wordmark span {
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 1rem;
+      margin-left: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .nav-link {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-cta {
+      color: var(--text-primary);
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      padding: 0.45rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      background: rgba(59, 130, 246, 0.24);
+      border-color: var(--accent-blue);
+    }
+
+    /* Hero Stage */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-wrapper {
+      position: relative;
+      padding: 4.5rem 0 3.5rem;
+      text-align: center;
+    }
+
+    .coming-soon-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.42rem 1.15rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #5eead4;
+      background: rgba(20, 184, 166, 0.12);
+      border: 1px solid var(--border-glow);
+      box-shadow: 0 0 24px rgba(20, 184, 166, 0.25);
+      margin-bottom: 1.75rem;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-teal);
+      box-shadow: 0 0 10px var(--accent-teal);
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.6vw, 3.65rem);
+      font-weight: 800;
+      line-height: 1.13;
+      letter-spacing: -0.025em;
+      max-width: 840px;
+      margin: 0 auto 1.35rem;
+      background: linear-gradient(180deg, #ffffff 30%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 1.5vw, 1.18rem);
+      line-height: 1.65;
+      color: var(--text-secondary);
+      max-width: 640px;
+      margin: 0 auto 2.35rem;
+    }
+
+    /* Waitlist Form */
+    .waitlist-box {
+      max-width: 500px;
+      margin: 0 auto 1rem;
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.42rem;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 12px;
+      box-shadow: 0 16px 40px rgba(2, 6, 23, 0.55);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .waitlist-box:focus-within {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18), 0 16px 40px rgba(2, 6, 23, 0.55);
+    }
+
+    .waitlist-box input[type="email"] {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      padding: 0.65rem 0.85rem;
+      min-width: 0;
+    }
+
+    .waitlist-box input[type="email"]::placeholder {
+      color: var(--text-muted);
+    }
+
+    .waitlist-btn {
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      padding: 0.72rem 1.3rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.4);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .waitlist-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .waitlist-status {
+      font-size: 0.84rem;
+      color: #5eead4;
+      min-height: 1.3rem;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Glassmorphic Component Preview Cards (Matching UI Mockup) */
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+      text-align: left;
+      margin-top: 1rem;
+    }
+
+    .glass-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1.35rem;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 32px rgba(2, 6, 23, 0.4);
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(20, 184, 166, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .card-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      margin-bottom: 0.85rem;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .var-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.76rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid rgba(20, 184, 166, 0.45);
+      background: rgba(20, 184, 166, 0.12);
+      color: #5eead4;
+    }
+
+    .var-pill.blue {
+      border-color: rgba(59, 130, 246, 0.45);
+      background: rgba(59, 130, 246, 0.12);
+      color: #93c5fd;
+    }
+
+    .glass-card h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.45rem;
+    }
+
+    .glass-card p {
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    /* Mini Dependency Graph Visual */
+    .dep-diagram {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.4rem 0 0.75rem;
+    }
+
+    .dep-root {
+      font-family: ui-monospace, monospace;
+      font-size: 0.75rem;
+      padding: 0.28rem 0.75rem;
+      border-radius: 6px;
+      background: rgba(59, 130, 246, 0.18);
+      border: 1px solid rgba(59, 130, 246, 0.5);
+      color: #bfdbfe;
+    }
+
+    .dep-branches {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .dep-leaf {
+      font-family: ui-monospace, monospace;
+      font-size: 0.72rem;
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+      background: rgba(20, 184, 166, 0.14);
+      border: 1px solid rgba(20, 184, 166, 0.4);
+      color: #99f6e4;
+    }
+
+    /* SEO & AI Ingestion Overview Section */
+    .overview-section {
+      margin-top: 3.5rem;
+      padding: 2.25rem;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border-subtle);
+      text-align: left;
+    }
+
+    .overview-section h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: var(--text-primary);
+    }
+
+    .overview-section p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+
+    .overview-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 3.5rem;
+      padding: 2rem 0;
+      border-top: 1px solid rgba(148, 163, 184, 0.1);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    footer strong {
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    footer .domain-tag {
+      margin-top: 0.45rem;
+      font-family: ui-monospace, monospace;
+      font-size: 0.8rem;
+      color: var(--accent-teal);
+    }
+
+    @media (max-width: 900px) {
+      .preview-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links .hide-mobile {
+        display: none;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .waitlist-box {
+        flex-direction: column;
+      }
+      .waitlist-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-bar">
+      <a href="https://valexis.in/" class="brand-lockup" aria-label="Valexis Home">
+        <!-- Uses your Canva logo.png if present; falls back cleanly to inline VLX SVG -->
+        <img
+          src="./logo.png"
+          alt="Valexis VLX Logo"
+          class="brand-logo-img"
+          onerror="this.style.display='none'; document.getElementById('fallback-vlx-svg').style.display='block';"
+        />
+        <svg id="fallback-vlx-svg" style="display:none;" width="42" height="32" viewBox="0 0 84 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="vlxGrad" x1="6" y1="8" x2="78" y2="56" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#3B82F6"/>
+              <stop offset="55%" stop-color="#22D3EE"/>
+              <stop offset="100%" stop-color="#14B8A6"/>
+            </linearGradient>
+          </defs>
+          <path d="M10 14L27 46L44 18L63 48" stroke="url(#vlxGrad)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M64 15L47 43" stroke="#14B8A6" stroke-width="6.5" stroke-linecap="round"/>
+          <ellipse cx="43" cy="32" rx="34" ry="12" transform="rotate(-18 43 32)" stroke="#22D3EE" stroke-width="2"/>
+          <circle cx="12" cy="40" r="3.5" fill="#22D3EE"/>
+          <circle cx="74" cy="23" r="3.5" fill="#14B8A6"/>
+        </svg>
+        <span class="brand-wordmark">VALEXIS</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#capabilities" class="nav-link hide-mobile">Capabilities</a>
+        <a href="#early-access" class="nav-cta">Join Early Access</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container hero-wrapper">
+      <div class="coming-soon-pill">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>Coming Soon</span>
+      </div>
+
+      <h1>Next-Gen Technical Documentation &amp; Component Authoring</h1>
+
+      <p class="hero-subtitle">
+        Single-source structured authoring, reusable variables, conditional profiling, and instant multi-channel publishing for modern technical documentation teams.
+      </p>
+
+      <form id="early-access" class="waitlist-box" onsubmit="handleWaitlistSubmit(event)">
+        <label for="work-email" style="position:absolute;width:1px;height:1px;overflow:hidden;">Work email address</label>
+        <input
+          id="work-email"
+          name="email"
+          type="email"
+          required
+          placeholder="Enter your work email"
+          autocomplete="email"
+        />
+        <button type="submit" class="waitlist-btn">Join Early Access</button>
+      </form>
+      <div id="waitlist-status" class="waitlist-status" role="status" aria-live="polite"></div>
+
+      <!-- Core Product Capabilities Cards -->
+      <section id="capabilities" class="preview-grid" aria-label="Core Platform Capabilities">
+        <article class="glass-card" data-ai-chunk="capability-reuse">
+          <div class="card-kicker">
+            <span>Variables &amp; Snippets</span>
+            <span>Single-Source</span>
+          </div>
+          <div class="pill-row">
+            <span class="var-pill">{{product_name}}</span>
+            <span class="var-pill blue">{{api_version}}</span>
+            <span class="var-pill">snippet:auth-setup</span>
+          </div>
+          <h2>Reusable Content Components</h2>
+          <p>
+            Author topics once with live multi-variant variable pills, transcluded snippets, and conditional tags for different editions, audiences, and platforms.
+          </p>
+        </article>
+
+        <article class="glass-card" data-ai-chunk="capability-dependency-graph">
+          <div class="card-kicker">
+            <span>Dependency Graph</span>
+            <span>Zero Broken Links</span>
+          </div>
+          <div class="dep-diagram" aria-hidden="true">
+            <span class="dep-root">source-topic.json</span>
+            <div class="dep-branches">
+              <span class="dep-leaf">Starlight Web</span>
+              <span class="dep-leaf">Print PDF</span>
+              <span class="dep-leaf">RAG JSONL</span>
+            </div>
+          </div>
+          <h2>UUID-Anchored Cross-References</h2>
+          <p>
+            Rename or reorganize files freely without breaking links. Every topic, heading, table, and inline anchor tracks live reuse impact across publication maps.
+          </p>
+        </article>
+
+        <article class="glass-card" data-ai-chunk="capability-publishing">
+          <div class="card-kicker">
+            <span>Multi-Channel Compiler</span>
+            <span>AI &amp; Human Ready</span>
+          </div>
+          <div class="pill-row">
+            <span class="var-pill blue">HTML5 / Starlight</span>
+            <span class="var-pill">OpenAPI 3.1</span>
+            <span class="var-pill blue">llms.txt</span>
+          </div>
+          <h2>Publish Everywhere Cleanly</h2>
+          <p>
+            Compile one Git-friendly JSON AST source into static HTML5 help centers with offline search, CSS-paginated PDFs, OpenAPI portals, and semantic AI RAG chunks.
+          </p>
+        </article>
+      </section>
+
+      <!-- Structured Overview Section for Google Search & AI Answer Engines -->
+      <section id="about-valexis" class="overview-section" data-ai-chunk="product-overview">
+        <h2>About Valexis — Component Content Management for Technical Writers</h2>
+        <p>
+          <strong>Valexis</strong> (<a href="https://valexis.in" style="color:#5eead4;text-decoration:none;">valexis.in</a>) is a modern structured authoring platform and Component Content Management System (CCMS) designed for technical writers, developer experience teams, and growing enterprises.
+        </p>
+        <p>
+          By combining a clean WYSIWYG authoring experience with deterministic JSON Abstract Syntax Tree (AST) storage, Valexis eliminates the fragility of custom Markdown hacks and the steep overhead of legacy DITA/XML toolchains. Teams manage reusable content blocks, conditional variants, and publication maps locally with full Git version control—and compile directly to static documentation portals, print-ready PDFs, and AI-ingestion-ready vector datasets.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div><strong>Valexis</strong> — Modern CCMS &amp; Technical Documentation Authoring Platform</div>
+      <div class="domain-tag">valexis.in &bull; Building in progress</div>
+    </div>
+  </footer>
+
+  <<form id="early-access" class="waitlist-box" onsubmit="handleWaitlistSubmit(event)">
+        <label for="work-email" style="position:absolute;width:1px;height:1px;overflow:hidden;">Work email address</label>
+        <!-- Honeypot field for basic bots -->
+        <input type="text" name="website_url" id="website-url" tabindex="-1" autocomplete="off" style="display:none;" />
+        <input
+          id="work-email"
+          name="email"
+          type="email"
+          required
+          placeholder="Enter your work email"
+          autocomplete="email"
+        />
+        <button type="submit" id="waitlist-submit-btn" class="waitlist-btn">Join Early Access</button>
+      </form>
+
+      <!-- Cloudflare Turnstile Widget (replace YOUR_TURNSTILE_SITE_KEY) -->
+      <div style="display:flex;justify-content:center;margin-bottom:0.75rem;">
+        <div class="cf-turnstile" data-sitekey="YOUR_TURNSTILE_SITE_KEY" data-theme="dark"></div>
+      </div>
+
+      <div id="waitlist-status" class="waitlist-status" role="status" aria-live="polite"></div>
+
+      <script>
+        // Paste your deployed Google Apps Script Web App URL here:
+        const APPS_SCRIPT_URL = "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL";
+
+        async function handleWaitlistSubmit(event) {
+          event.preventDefault();
+          const emailInput = document.getElementById("work-email");
+          const honeypotInput = document.getElementById("website-url");
+          const btn = document.getElementById("waitlist-submit-btn");
+          const statusEl = document.getElementById("waitlist-status");
+          const email = emailInput.value.trim();
+          if (!email) return;
+
+          // Grab Cloudflare Turnstile response token if rendered
+          const turnstileInput = document.querySelector('[name="cf-turnstile-response"]');
+          const cfToken = turnstileInput ? turnstileInput.value : "";
+
+          btn.disabled = true;
+          btn.textContent = "Joining...";
+          statusEl.textContent = "Registering your early access request...";
+
+          try {
+            // Note: text/plain avoids CORS preflight OPTIONS issues with Google Apps Script
+            const response = await fetch(APPS_SCRIPT_URL, {
+              method: "POST",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({
+                email: email,
+                source: "valexis.in",
+                website_url: honeypotInput.value,
+                cf_token: cfToken
+              })
+            });
+
+            const result = await response.json();
+            statusEl.textContent = result.message || "You're on the Valexis early access list!";
+            if (result.ok) {
+              emailInput.value = "";
+            }
+          } catch (err) {
+            statusEl.textContent = "Network error — please try again in a moment.";
+          } finally {
+            btn.disabled = false;
+            btn.textContent = "Join Early Access";
+            if (window.turnstile) {
+              window.turnstile.reset();
+            }
+          }
+        }
+      </script>
+</body>
+</html>
