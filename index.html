@@ -636,6 +636,8 @@
 
       <form id="early-access" class="waitlist-box" onsubmit="handleWaitlistSubmit(event)">
         <label for="work-email" style="position:absolute;width:1px;height:1px;overflow:hidden;">Work email address</label>
+        <!-- Honeypot field for basic bots -->
+        <input type="text" name="website_url" id="website-url" tabindex="-1" autocomplete="off" style="display:none;" />
         <input
           id="work-email"
           name="email"
@@ -644,9 +646,66 @@
           placeholder="Enter your work email"
           autocomplete="email"
         />
-        <button type="submit" class="waitlist-btn">Join Early Access</button>
+        <button type="submit" id="waitlist-submit-btn" class="waitlist-btn">Join Early Access</button>
       </form>
+
+      <!-- Cloudflare Turnstile Widget (replace YOUR_TURNSTILE_SITE_KEY) -->
+      <div style="display:flex;justify-content:center;margin-bottom:0.75rem;">
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGV-9RhRl0arO5UE" data-theme="dark"></div>
+      </div>
+
       <div id="waitlist-status" class="waitlist-status" role="status" aria-live="polite"></div>
+
+      <script>
+        // Paste your deployed Google Apps Script Web App URL here:
+        const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbye13wu4zkXhxRxPnNYn-9ZmMPwdw2Gj_YZ3Enffig0vv4tpjHV6wEwtH_VuoFEZTht/exec";
+
+        async function handleWaitlistSubmit(event) {
+          event.preventDefault();
+          const emailInput = document.getElementById("work-email");
+          const honeypotInput = document.getElementById("website-url");
+          const btn = document.getElementById("waitlist-submit-btn");
+          const statusEl = document.getElementById("waitlist-status");
+          const email = emailInput.value.trim();
+          if (!email) return;
+
+          // Grab Cloudflare Turnstile response token if rendered
+          const turnstileInput = document.querySelector('[name="cf-turnstile-response"]');
+          const cfToken = turnstileInput ? turnstileInput.value : "";
+
+          btn.disabled = true;
+          btn.textContent = "Joining...";
+          statusEl.textContent = "Registering your early access request...";
+
+          try {
+            // Note: text/plain avoids CORS preflight OPTIONS issues with Google Apps Script
+            const response = await fetch(APPS_SCRIPT_URL, {
+              method: "POST",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({
+                email: email,
+                source: "valexis.in",
+                website_url: honeypotInput.value,
+                cf_token: cfToken
+              })
+            });
+
+            const result = await response.json();
+            statusEl.textContent = result.message || "You're on the Valexis early access list!";
+            if (result.ok) {
+              emailInput.value = "";
+            }
+          } catch (err) {
+            statusEl.textContent = "Network error — please try again in a moment.";
+          } finally {
+            btn.disabled = false;
+            btn.textContent = "Join Early Access";
+            if (window.turnstile) {
+              window.turnstile.reset();
+            }
+          }
+        }
+      </script>
 
       <!-- Core Product Capabilities Cards -->
       <section id="capabilities" class="preview-grid" aria-label="Core Platform Capabilities">
@@ -721,78 +780,5 @@
       <div class="domain-tag">valexis.in &bull; Building in progress</div>
     </div>
   </footer>
-
-  <<form id="early-access" class="waitlist-box" onsubmit="handleWaitlistSubmit(event)">
-        <label for="work-email" style="position:absolute;width:1px;height:1px;overflow:hidden;">Work email address</label>
-        <!-- Honeypot field for basic bots -->
-        <input type="text" name="website_url" id="website-url" tabindex="-1" autocomplete="off" style="display:none;" />
-        <input
-          id="work-email"
-          name="email"
-          type="email"
-          required
-          placeholder="Enter your work email"
-          autocomplete="email"
-        />
-        <button type="submit" id="waitlist-submit-btn" class="waitlist-btn">Join Early Access</button>
-      </form>
-
-      <!-- Cloudflare Turnstile Widget (replace YOUR_TURNSTILE_SITE_KEY) -->
-      <div style="display:flex;justify-content:center;margin-bottom:0.75rem;">
-        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGV-9RhRl0arO5UE" data-theme="dark"></div>
-      </div>
-
-      <div id="waitlist-status" class="waitlist-status" role="status" aria-live="polite"></div>
-
-      <script>
-        // Paste your deployed Google Apps Script Web App URL here:
-        const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbye13wu4zkXhxRxPnNYn-9ZmMPwdw2Gj_YZ3Enffig0vv4tpjHV6wEwtH_VuoFEZTht/exec";
-
-        async function handleWaitlistSubmit(event) {
-          event.preventDefault();
-          const emailInput = document.getElementById("work-email");
-          const honeypotInput = document.getElementById("website-url");
-          const btn = document.getElementById("waitlist-submit-btn");
-          const statusEl = document.getElementById("waitlist-status");
-          const email = emailInput.value.trim();
-          if (!email) return;
-
-          // Grab Cloudflare Turnstile response token if rendered
-          const turnstileInput = document.querySelector('[name="cf-turnstile-response"]');
-          const cfToken = turnstileInput ? turnstileInput.value : "";
-
-          btn.disabled = true;
-          btn.textContent = "Joining...";
-          statusEl.textContent = "Registering your early access request...";
-
-          try {
-            // Note: text/plain avoids CORS preflight OPTIONS issues with Google Apps Script
-            const response = await fetch(APPS_SCRIPT_URL, {
-              method: "POST",
-              headers: { "Content-Type": "text/plain;charset=utf-8" },
-              body: JSON.stringify({
-                email: email,
-                source: "valexis.in",
-                website_url: honeypotInput.value,
-                cf_token: cfToken
-              })
-            });
-
-            const result = await response.json();
-            statusEl.textContent = result.message || "You're on the Valexis early access list!";
-            if (result.ok) {
-              emailInput.value = "";
-            }
-          } catch (err) {
-            statusEl.textContent = "Network error — please try again in a moment.";
-          } finally {
-            btn.disabled = false;
-            btn.textContent = "Join Early Access";
-            if (window.turnstile) {
-              window.turnstile.reset();
-            }
-          }
-        }
-      </script>
 </body>
 </html>
