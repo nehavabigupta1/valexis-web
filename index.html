@@ -40,8 +40,7 @@
   <link rel="icon" type="image/png" href="./logo.png" />
   <link rel="apple-touch-icon" href="./logo.png" />
 
-  <!-- Registration-Form -->
-
+  <!-- Cloudflare Turnstile Bot Protection -->
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
   <!-- Structured Data (JSON-LD) for Google Knowledge Graph & AI Citation Engines -->
@@ -175,12 +174,22 @@
       display: flex;
       flex-direction: column;
       background:
-        radial-gradient(circle at 18% 22%, rgba(59, 130, 246, 0.14), transparent 38%),
-        radial-gradient(circle at 82% 28%, rgba(20, 184, 166, 0.13), transparent 40%),
-        radial-gradient(circle at 50% 85%, rgba(59, 130, 246, 0.08), transparent 45%),
+        radial-gradient(circle at 18% 22%, rgba(59, 130, 246, 0.16), transparent 40%),
+        radial-gradient(circle at 82% 28%, rgba(20, 184, 166, 0.14), transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(59, 130, 246, 0.09), transparent 48%),
         var(--bg-base);
       position: relative;
       overflow-x: hidden;
+    }
+
+    /* Interactive VLX Orbital Constellation Canvas */
+    #valexis-constellation {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
     }
 
     /* Subtle Cyber-Scientific Background Grid */
@@ -189,8 +198,8 @@
       position: fixed;
       inset: 0;
       background-image:
-        linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+        linear-gradient(to right, rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
       background-size: 48px 48px;
       mask-image: radial-gradient(ellipse at center, black 45%, transparent 90%);
       -webkit-mask-image: radial-gradient(ellipse at center, black 45%, transparent 90%);
@@ -207,12 +216,13 @@
       z-index: 1;
     }
 
-    /* Header (No Sign In button — clean static layout) */
+    /* Header */
     header {
-      padding: 1.35rem 0;
+      padding: 1.15rem 0;
       border-bottom: 1px solid rgba(148, 163, 184, 0.08);
-      backdrop-filter: blur(10px);
-      background: rgba(9, 14, 26, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: rgba(9, 14, 26, 0.72);
       position: sticky;
       top: 0;
       z-index: 20;
@@ -222,15 +232,16 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 0.75rem;
     }
 
     .brand-lockup {
       display: inline-flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.65rem;
       text-decoration: none;
       color: var(--text-primary);
+      flex-shrink: 0;
     }
 
     .brand-logo-img {
@@ -241,7 +252,7 @@
     }
 
     .brand-wordmark {
-      font-size: 1.35rem;
+      font-size: 1.28rem;
       font-weight: 800;
       letter-spacing: 0.04em;
       display: flex;
@@ -251,14 +262,14 @@
     .brand-wordmark span {
       color: var(--text-secondary);
       font-weight: 600;
-      font-size: 1rem;
+      font-size: 0.95rem;
       margin-left: 1px;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 1.5rem;
+      gap: 1.35rem;
     }
 
     .nav-link {
@@ -275,18 +286,19 @@
 
     .nav-cta {
       color: var(--text-primary);
-      background: rgba(59, 130, 246, 0.14);
-      border: 1px solid rgba(59, 130, 246, 0.4);
-      padding: 0.45rem 0.95rem;
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      padding: 0.45rem 0.9rem;
       border-radius: 8px;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 600;
       text-decoration: none;
+      white-space: nowrap;
       transition: all 0.2s ease;
     }
 
     .nav-cta:hover {
-      background: rgba(59, 130, 246, 0.24);
+      background: rgba(59, 130, 246, 0.26);
       border-color: var(--accent-blue);
     }
 
@@ -296,11 +308,13 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
+      position: relative;
+      z-index: 1;
     }
 
     .hero-wrapper {
       position: relative;
-      padding: 4.5rem 0 3.5rem;
+      padding: 4rem 0 3.25rem;
       text-align: center;
     }
 
@@ -308,9 +322,9 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      padding: 0.42rem 1.15rem;
+      padding: 0.4rem 1.1rem;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -318,7 +332,7 @@
       background: rgba(20, 184, 166, 0.12);
       border: 1px solid var(--border-glow);
       box-shadow: 0 0 24px rgba(20, 184, 166, 0.25);
-      margin-bottom: 1.75rem;
+      margin-bottom: 1.5rem;
     }
 
     .pulse-dot {
@@ -330,29 +344,29 @@
     }
 
     h1 {
-      font-size: clamp(2.1rem, 4.6vw, 3.65rem);
+      font-size: clamp(1.95rem, 4.6vw, 3.65rem);
       font-weight: 800;
-      line-height: 1.13;
+      line-height: 1.15;
       letter-spacing: -0.025em;
       max-width: 840px;
-      margin: 0 auto 1.35rem;
+      margin: 0 auto 1.25rem;
       background: linear-gradient(180deg, #ffffff 30%, #cbd5e1 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .hero-subtitle {
-      font-size: clamp(1rem, 1.5vw, 1.18rem);
+      font-size: clamp(0.98rem, 1.5vw, 1.16rem);
       line-height: 1.65;
       color: var(--text-secondary);
       max-width: 640px;
-      margin: 0 auto 2.35rem;
+      margin: 0 auto 2.1rem;
     }
 
     /* Waitlist Form */
     .waitlist-box {
       max-width: 500px;
-      margin: 0 auto 1rem;
+      margin: 0 auto 0.9rem;
       display: flex;
       gap: 0.5rem;
       padding: 0.42rem;
@@ -374,7 +388,7 @@
       border: none;
       outline: none;
       color: var(--text-primary);
-      font-size: 0.95rem;
+      font-size: 16px;
       padding: 0.65rem 0.85rem;
       min-width: 0;
     }
@@ -402,20 +416,35 @@
       transform: translateY(-1px);
     }
 
-    .waitlist-status {
-      font-size: 0.84rem;
-      color: #5eead4;
-      min-height: 1.3rem;
-      margin-bottom: 2.5rem;
+    .waitlist-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
     }
 
-    /* Glassmorphic Component Preview Cards (Matching UI Mockup) */
+    .turnstile-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 0 auto 0.65rem;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    .waitlist-status {
+      font-size: 0.85rem;
+      color: #5eead4;
+      min-height: 1.3rem;
+      margin-bottom: 2.25rem;
+      padding: 0 0.5rem;
+    }
+
+    /* Glassmorphic Component Preview Cards */
     .preview-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1.25rem;
       text-align: left;
-      margin-top: 1rem;
+      margin-top: 0.75rem;
     }
 
     .glass-card {
@@ -424,6 +453,7 @@
       border-radius: 14px;
       padding: 1.35rem;
       backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       box-shadow: 0 12px 32px rgba(2, 6, 23, 0.4);
       transition: border-color 0.25s ease, transform 0.25s ease;
     }
@@ -437,7 +467,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.75rem;
+      gap: 0.5rem;
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -448,14 +479,14 @@
     .pill-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: 0.45rem;
       margin-bottom: 0.9rem;
     }
 
     .var-pill {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.76rem;
-      padding: 0.25rem 0.65rem;
+      font-size: 0.75rem;
+      padding: 0.24rem 0.6rem;
       border-radius: 999px;
       border: 1px solid rgba(20, 184, 166, 0.45);
       background: rgba(20, 184, 166, 0.12);
@@ -486,8 +517,8 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.65rem;
-      padding: 0.4rem 0 0.75rem;
+      gap: 0.6rem;
+      padding: 0.35rem 0 0.75rem;
     }
 
     .dep-root {
@@ -502,7 +533,7 @@
 
     .dep-branches {
       display: flex;
-      gap: 0.5rem;
+      gap: 0.45rem;
       flex-wrap: wrap;
       justify-content: center;
     }
@@ -519,16 +550,18 @@
 
     /* SEO & AI Ingestion Overview Section */
     .overview-section {
-      margin-top: 3.5rem;
-      padding: 2.25rem;
+      margin-top: 3rem;
+      padding: 2rem;
       border-radius: 16px;
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(15, 23, 42, 0.62);
       border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       text-align: left;
     }
 
     .overview-section h2 {
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 700;
       margin-bottom: 0.75rem;
       color: var(--text-primary);
@@ -536,7 +569,7 @@
 
     .overview-section p {
       color: var(--text-secondary);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       line-height: 1.7;
       margin-bottom: 1rem;
     }
@@ -547,12 +580,14 @@
 
     /* Footer */
     footer {
-      margin-top: 3.5rem;
-      padding: 2rem 0;
+      margin-top: 3rem;
+      padding: 1.85rem 0;
       border-top: 1px solid rgba(148, 163, 184, 0.1);
       text-align: center;
       color: var(--text-muted);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
+      position: relative;
+      z-index: 1;
     }
 
     footer strong {
@@ -577,45 +612,70 @@
     }
 
     @media (max-width: 520px) {
+      .container {
+        padding: 0 1rem;
+      }
+      header {
+        padding: 0.9rem 0;
+      }
+      .brand-logo-img {
+        height: 28px;
+      }
+      .brand-wordmark {
+        font-size: 1.12rem;
+      }
+      .nav-cta {
+        padding: 0.4rem 0.72rem;
+        font-size: 0.78rem;
+      }
+      .hero-wrapper {
+        padding: 2.75rem 0 2.25rem;
+      }
       .waitlist-box {
         flex-direction: column;
       }
       .waitlist-btn {
         width: 100%;
+        padding: 0.8rem 1rem;
+      }
+      .glass-card,
+      .overview-section {
+        padding: 1.25rem;
       }
     }
   </style>
 </head>
 <body>
+  <canvas id="valexis-constellation" aria-hidden="true"></canvas>
+
   <header>
     <div class="container nav-bar">
       <a href="https://valexis.in/" class="brand-lockup" aria-label="Valexis Home">
-        <!-- Uses your Canva logo.png if present; falls back cleanly to inline VLX SVG -->
         <img
           src="./logo.png"
           alt="Valexis VLX Logo"
           class="brand-logo-img"
           onerror="this.style.display='none'; document.getElementById('fallback-vlx-svg').style.display='block';"
         />
-        <svg id="fallback-vlx-svg" style="display:none;" width="42" height="32" viewBox="0 0 84 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg id="fallback-vlx-svg" style="display:none;" width="42" height="30" viewBox="0 0 92 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs>
-            <linearGradient id="vlxGrad" x1="6" y1="8" x2="78" y2="56" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#3B82F6"/>
-              <stop offset="55%" stop-color="#22D3EE"/>
+            <linearGradient id="vlxGrad" x1="8" y1="10" x2="84" y2="54" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#22D3EE"/>
+              <stop offset="40%" stop-color="#3B82F6"/>
               <stop offset="100%" stop-color="#14B8A6"/>
             </linearGradient>
           </defs>
-          <path d="M10 14L27 46L44 18L63 48" stroke="url(#vlxGrad)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M64 15L47 43" stroke="#14B8A6" stroke-width="6.5" stroke-linecap="round"/>
-          <ellipse cx="43" cy="32" rx="34" ry="12" transform="rotate(-18 43 32)" stroke="#22D3EE" stroke-width="2"/>
-          <circle cx="12" cy="40" r="3.5" fill="#22D3EE"/>
-          <circle cx="74" cy="23" r="3.5" fill="#14B8A6"/>
+          <path d="M12 15L30 47L48 16L68 49" stroke="url(#vlxGrad)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M68 15L52 36" stroke="#22D3EE" stroke-width="7" stroke-linecap="round"/>
+          <ellipse cx="46" cy="33" rx="37" ry="13" transform="rotate(-19 46 33)" stroke="#22D3EE" stroke-width="2.2"/>
+          <circle cx="79" cy="18" r="4" fill="#090E1A" stroke="#22D3EE" stroke-width="2.2"/>
         </svg>
-        <span class="brand-wordmark">VALEXIS</span>
+        <span class="brand-wordmark">VALEXIS<span>.in</span></span>
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="#capabilities" class="nav-link hide-mobile">Capabilities</a>
+        <a href="#about-valexis" class="nav-link hide-mobile">Platform</a>
         <a href="#early-access" class="nav-cta">Join Early Access</a>
       </nav>
     </div>
@@ -636,7 +696,6 @@
 
       <form id="early-access" class="waitlist-box" onsubmit="handleWaitlistSubmit(event)">
         <label for="work-email" style="position:absolute;width:1px;height:1px;overflow:hidden;">Work email address</label>
-        <!-- Honeypot field for basic bots -->
         <input type="text" name="website_url" id="website-url" tabindex="-1" autocomplete="off" style="display:none;" />
         <input
           id="work-email"
@@ -649,63 +708,11 @@
         <button type="submit" id="waitlist-submit-btn" class="waitlist-btn">Join Early Access</button>
       </form>
 
-      <!-- Cloudflare Turnstile Widget (replace YOUR_TURNSTILE_SITE_KEY) -->
-      <div style="display:flex;justify-content:center;margin-bottom:0.75rem;">
+      <div class="turnstile-wrap">
         <div class="cf-turnstile" data-sitekey="0x4AAAAAAGV-9RhRl0arO5UE" data-theme="dark"></div>
       </div>
 
       <div id="waitlist-status" class="waitlist-status" role="status" aria-live="polite"></div>
-
-      <script>
-        // Paste your deployed Google Apps Script Web App URL here:
-        const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbye13wu4zkXhxRxPnNYn-9ZmMPwdw2Gj_YZ3Enffig0vv4tpjHV6wEwtH_VuoFEZTht/exec";
-
-        async function handleWaitlistSubmit(event) {
-          event.preventDefault();
-          const emailInput = document.getElementById("work-email");
-          const honeypotInput = document.getElementById("website-url");
-          const btn = document.getElementById("waitlist-submit-btn");
-          const statusEl = document.getElementById("waitlist-status");
-          const email = emailInput.value.trim();
-          if (!email) return;
-
-          // Grab Cloudflare Turnstile response token if rendered
-          const turnstileInput = document.querySelector('[name="cf-turnstile-response"]');
-          const cfToken = turnstileInput ? turnstileInput.value : "";
-
-          btn.disabled = true;
-          btn.textContent = "Joining...";
-          statusEl.textContent = "Registering your early access request...";
-
-          try {
-            // Note: text/plain avoids CORS preflight OPTIONS issues with Google Apps Script
-            const response = await fetch(APPS_SCRIPT_URL, {
-              method: "POST",
-              headers: { "Content-Type": "text/plain;charset=utf-8" },
-              body: JSON.stringify({
-                email: email,
-                source: "valexis.in",
-                website_url: honeypotInput.value,
-                cf_token: cfToken
-              })
-            });
-
-            const result = await response.json();
-            statusEl.textContent = result.message || "You're on the Valexis early access list!";
-            if (result.ok) {
-              emailInput.value = "";
-            }
-          } catch (err) {
-            statusEl.textContent = "Network error — please try again in a moment.";
-          } finally {
-            btn.disabled = false;
-            btn.textContent = "Join Early Access";
-            if (window.turnstile) {
-              window.turnstile.reset();
-            }
-          }
-        }
-      </script>
 
       <!-- Core Product Capabilities Cards -->
       <section id="capabilities" class="preview-grid" aria-label="Core Platform Capabilities">
@@ -780,5 +787,320 @@
       <div class="domain-tag">valexis.in &bull; Building in progress</div>
     </div>
   </footer>
+
+  <!-- Waitlist Submission Handler -->
+  <script>
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbye13wu4zkXhxRxPnNYn-9ZmMPwdw2Gj_YZ3Enffig0vv4tpjHV6wEwtH_VuoFEZTht/exec";
+
+    async function handleWaitlistSubmit(event) {
+      event.preventDefault();
+      const emailInput = document.getElementById("work-email");
+      const honeypotInput = document.getElementById("website-url");
+      const btn = document.getElementById("waitlist-submit-btn");
+      const statusEl = document.getElementById("waitlist-status");
+      const email = emailInput.value.trim();
+      if (!email) return;
+
+      const turnstileInput = document.querySelector('[name="cf-turnstile-response"]');
+      const cfToken = turnstileInput ? turnstileInput.value : "";
+
+      btn.disabled = true;
+      btn.textContent = "Joining...";
+      statusEl.textContent = "Registering your early access request...";
+
+      try {
+        const response = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            email: email,
+            source: "valexis.in",
+            website_url: honeypotInput.value,
+            cf_token: cfToken
+          })
+        });
+
+        const result = await response.json();
+        statusEl.textContent = result.message || "You're on the Valexis early access list!";
+        if (result.ok) {
+          emailInput.value = "";
+        }
+      } catch (err) {
+        statusEl.textContent = "Network error — please try again in a moment.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Join Early Access";
+        if (window.turnstile) {
+          window.turnstile.reset();
+        }
+      }
+    }
+  </script>
+
+  <!-- GPU-Accelerated Background Using Your Actual PNG Logo + Live Orbital & Valence Constellation -->
+  <script>
+    (function () {
+      const canvas = document.getElementById("valexis-constellation");
+      if (!canvas) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      const ctx = canvas.getContext("2d", { alpha: true });
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let nodes = [];
+      let pulses = [];
+      let animId = null;
+
+      const pointer = { x: null, y: null, radius: 165 };
+
+      // Load your exact PNG logo (tries ./logo-mark.png first if cropped, falls back to ./logo.png)
+      const bgLogoImg = new Image();
+      let bgLogoLoaded = false;
+      bgLogoImg.onload = function () {
+        bgLogoLoaded = true;
+      };
+      bgLogoImg.onerror = function () {
+        if (!bgLogoImg.dataset.triedFallback) {
+          bgLogoImg.dataset.triedFallback = "1";
+          bgLogoImg.src = "./logo.png";
+        }
+      };
+      bgLogoImg.src = "./logo.png";
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const targetCount = Math.min(68, Math.max(26, Math.floor((width * height) / 20000)));
+        nodes = Array.from({ length: targetCount }, (_, i) => {
+          const depth = 0.45 + Math.random() * 0.75;
+          return {
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.42 * depth,
+            vy: (Math.random() - 0.5) * 0.42 * depth,
+            r: (Math.random() * 1.4 + 0.9) * depth,
+            pulseOffset: Math.random() * Math.PI * 2,
+            isTeal: i % 3 === 0
+          };
+        });
+      }
+
+      function drawPngLogoWithLiveOrbit(t) {
+        const cx = width * 0.5;
+        const cy = Math.min(height * 0.36, 330);
+        const scale = Math.min(width * 0.42, 340);
+
+        ctx.save();
+
+        // 1. Soft radial core aura behind your PNG logo
+        const aura = ctx.createRadialGradient(cx, cy, scale * 0.05, cx, cy, scale * 1.15);
+        aura.addColorStop(0, "rgba(20, 184, 166, 0.09)");
+        aura.addColorStop(0.5, "rgba(59, 130, 246, 0.05)");
+        aura.addColorStop(1, "rgba(9, 14, 26, 0)");
+        ctx.fillStyle = aura;
+        ctx.beginPath();
+        ctx.arc(cx, cy, scale * 1.15, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 2. Render your exact PNG logo watermarked softly in the center background
+        if (bgLogoLoaded && bgLogoImg.naturalWidth > 0) {
+          const aspect = bgLogoImg.naturalHeight / bgLogoImg.naturalWidth;
+          const drawW = Math.min(width * 0.78, 660);
+          const drawH = drawW * aspect;
+          const floatY = Math.sin(t * 1.1) * 4; // subtle breathing float
+
+          ctx.save();
+          // "screen" blend mode knocks out dark background pixels if PNG is not transparent
+          ctx.globalCompositeOperation = "screen";
+          ctx.globalAlpha = 0.22;
+          ctx.drawImage(bgLogoImg, cx - drawW * 0.5, cy - drawH * 0.46 + floatY, drawW, drawH);
+          ctx.restore();
+        }
+
+        // 3. Live Orbiting Glowing Satellite Nodes synced to your logo's tilted ellipse
+        const rx = scale * 0.96;
+        const ry = scale * 0.32;
+        const tilt = -0.32; // matches the ~ -18.5 deg orbital sweep of your logo
+
+        ctx.save();
+        ctx.translate(cx, cy - scale * 0.05);
+        ctx.rotate(tilt);
+
+        const orbitAngles = [t * 0.6, t * 0.6 + Math.PI];
+        orbitAngles.forEach((ang, idx) => {
+          const ox = Math.cos(ang) * rx;
+          const oy = Math.sin(ang) * ry;
+
+          // Trailing energy arc
+          ctx.beginPath();
+          ctx.ellipse(0, 0, rx, ry, 0, ang - 0.5, ang);
+          ctx.strokeStyle = idx === 0 ? "rgba(34, 211, 238, 0.48)" : "rgba(20, 184, 166, 0.42)";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          // Glowing node halo
+          const glow = ctx.createRadialGradient(ox, oy, 0, ox, oy, 11);
+          glow.addColorStop(0, "rgba(34, 211, 238, 0.85)");
+          glow.addColorStop(0.5, "rgba(20, 184, 166, 0.28)");
+          glow.addColorStop(1, "rgba(20, 184, 166, 0)");
+          ctx.fillStyle = glow;
+          ctx.beginPath();
+          ctx.arc(ox, oy, 11, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Hollow cyan ring node matching your logo's upper-right orbit ring
+          ctx.beginPath();
+          ctx.arc(ox, oy, 3.2, 0, Math.PI * 2);
+          ctx.fillStyle = "#090e1a";
+          ctx.fill();
+          ctx.lineWidth = 1.8;
+          ctx.strokeStyle = "#22d3ee";
+          ctx.stroke();
+        });
+
+        ctx.restore();
+        ctx.restore();
+      }
+
+      function draw(now) {
+        const frameTime = (now || performance.now()) * 0.001;
+        ctx.clearRect(0, 0, width, height);
+
+        // Layer 1: Your Actual PNG Logo + Live Orbiting Nodes
+        drawPngLogoWithLiveOrbit(frameTime);
+
+        // Layer 2: Ambient Drifting Valence Constellation
+        const maxDist = width < 640 ? 115 : 155;
+        const maxDistSq = maxDist * maxDist;
+
+        for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i];
+          a.x += a.vx;
+          a.y += a.vy;
+
+          if (a.x < 0 || a.x > width) a.vx *= -1;
+          if (a.y < 0 || a.y > height) a.vy *= -1;
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const b = nodes[j];
+            const dx = a.x - b.x;
+            const dy = a.y - b.y;
+            const distSq = dx * dx + dy * dy;
+
+            if (distSq < maxDistSq) {
+              const alpha = (1 - Math.sqrt(distSq) / maxDist) * 0.26;
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.strokeStyle = a.isTeal || b.isTeal
+                ? `rgba(20, 184, 166, ${alpha.toFixed(3)})`
+                : `rgba(59, 130, 246, ${alpha.toFixed(3)})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+
+              if (pulses.length < 14 && alpha > 0.21 && Math.random() < 0.0018) {
+                pulses.push({
+                  ax: a.x,
+                  ay: a.y,
+                  bx: b.x,
+                  by: b.y,
+                  t: 0,
+                  speed: 0.022 + Math.random() * 0.018,
+                  isTeal: a.isTeal
+                });
+              }
+            }
+          }
+
+          if (pointer.x !== null && pointer.y !== null) {
+            const mdx = a.x - pointer.x;
+            const mdy = a.y - pointer.y;
+            const mDistSq = mdx * mdx + mdy * mdy;
+            if (mDistSq < pointer.radius * pointer.radius) {
+              const mAlpha = (1 - Math.sqrt(mDistSq) / pointer.radius) * 0.48;
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(pointer.x, pointer.y);
+              ctx.strokeStyle = `rgba(34, 211, 238, ${mAlpha.toFixed(3)})`;
+              ctx.lineWidth = 1.15;
+              ctx.stroke();
+            }
+          }
+
+          const twinkle = 0.55 + 0.35 * Math.sin(frameTime * 2.4 + a.pulseOffset);
+          ctx.beginPath();
+          ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+          ctx.fillStyle = a.isTeal
+            ? `rgba(20, 184, 166, ${twinkle.toFixed(3)})`
+            : `rgba(59, 130, 246, ${twinkle.toFixed(3)})`;
+          ctx.fill();
+        }
+
+        // Layer 3: Traveling Signal Pulses along Constellation Bonds
+        for (let p = pulses.length - 1; p >= 0; p--) {
+          const pulse = pulses[p];
+          pulse.t += pulse.speed;
+          if (pulse.t >= 1) {
+            pulses.splice(p, 1);
+            continue;
+          }
+          const px = pulse.ax + (pulse.bx - pulse.ax) * pulse.t;
+          const py = pulse.ay + (pulse.by - pulse.ay) * pulse.t;
+          ctx.beginPath();
+          ctx.arc(px, py, 2.1, 0, Math.PI * 2);
+          ctx.fillStyle = pulse.isTeal ? "rgba(94, 234, 212, 0.9)" : "rgba(147, 197, 253, 0.9)";
+          ctx.fill();
+        }
+
+        animId = requestAnimationFrame(draw);
+      }
+
+      window.addEventListener("mousemove", (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+      }, { passive: true });
+
+      window.addEventListener("touchmove", (e) => {
+        if (e.touches && e.touches[0]) {
+          pointer.x = e.touches[0].clientX;
+          pointer.y = e.touches[0].clientY;
+        }
+      }, { passive: true });
+
+      window.addEventListener("touchend", () => {
+        pointer.x = null;
+        pointer.y = null;
+      }, { passive: true });
+
+      window.addEventListener("mouseleave", () => {
+        pointer.x = null;
+        pointer.y = null;
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          if (animId) cancelAnimationFrame(animId);
+          animId = null;
+        } else if (!animId) {
+          animId = requestAnimationFrame(draw);
+        }
+      });
+
+      let resizeTimer;
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(resize, 150);
+      }, { passive: true });
+
+      resize();
+      animId = requestAnimationFrame(draw);
+    })();
+  </script>
 </body>
 </html>
